@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIME - Mantenimiento a Infraestructuras, Maquinaria y Equipos</title>
+    <style>
+        :root {
+            --primary: #1E40AF;
+            --secondary: #6B7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        nav .logo {
+            height: 55px;
+            background: #fff;
+            padding: 0 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        nav button {
+            background: #fff;
+            color: var(--primary);
+            border: 0;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            min-width: 80px;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: #dbeafe;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        main {
+            padding-top: 5.5rem;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.85), rgba(30, 64, 175, 0.85)), #1e3a8a;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+        }
+
+        .service-info {
+            display: none;
+            background: #fff;
+            padding: 1.6rem;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.2rem;
+        }
+
+        .service-info.active {
+            display: block;
+        }
+
+        .service-info h2 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .two-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .two-images img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .two-images img:hover {
+            transform: scale(1.03);
+        }
+
+        footer {
+            background: var(--secondary);
+            color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 2rem;
+        }
+
+        footer .logo {
+            background: #fff;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .whatsapp-button {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-button svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        @media (max-width: 768px) {
+            .two-images {
+                grid-template-columns: 1fr;
+            }
+
+            nav .logo {
+                height: 45px;
+                font-size: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">MIME</div>
+        <button class="service-btn active" data-target="industrial">Industrial</button>
+        <button class="service-btn" data-target="electrico">Eléctrico</button>
+        <button class="service-btn" data-target="hvac">HVAC</button>
+        <button class="service-btn" data-target="limpieza">Limpieza</button>
+        <button class="service-btn" data-target="plomeria">Plomería</button>
+        <button class="service-btn" data-target="jardineria">Jardinería</button>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>MIME</h1>
+                <p>Mantenimiento a Infraestructuras, Maquinaria y Equipos — Querétaro</p>
+            </div>
+        </section>
+
+        <div class="container">
+
+            <!-- INDUSTRIAL -->
+            <section id="industrial" class="service-info active">
+                <h2>Mantenimiento Industrial</h2>
+                <p>Servicios preventivos y correctivos para maquinaria y equipos industriales.</p>
+                <div class="two-images">
+                    <img src="./images/industrial/industrial1.jpg" alt="Mantenimiento industrial">
+                    <img src="./images/industrial/industrial2.jpg" alt="Técnicos industriales">
+                </div>
+            </section>
+
+            <!-- ELÉCTRICO -->
+            <section id="electrico" class="service-info">
+                <h2>Instalaciones Eléctricas</h2>
+                <p>Instalaciones y mantenimiento en media y baja tensión.</p>
+                <div class="two-images">
+                    <img src="./images/electrical/electrical1.jpg" alt="Tablero eléctrico">
+                    <img src="./images/electrical/electrical2.jpg" alt="Electricista trabajando">
+                </div>
+            </section>
+
+            <!-- HVAC -->
+            <section id="hvac" class="service-info">
+                <h2>Servicios HVAC</h2>
+                <p>Instalación, mantenimiento y reparación de sistemas de climatización.</p>
+                <div class="two-images">
+                    <img src="./images/hvac/hvac1.jpg" alt="Aire acondicionado">
+                    <img src="./images/hvac/hvac2.jpg" alt="Técnico HVAC">
+                </div>
+            </section>
+
+            <!-- LIMPIEZA -->
+            <section id="limpieza" class="service-info">
+                <h2>Limpieza de áreas comunes</h2>
+                <p>Limpiezas periódicas y profundas para oficinas y espacios comerciales.</p>
+                <div class="two-images">
+                    <img src="./images/cleaning/cleaning1.jpg" alt="Limpieza de oficina">
+                    <img src="./images/cleaning/cleaning2.jpg" alt="Personal de limpieza">
+                </div>
+            </section>
+
+            <!-- PLOMERÍA -->
+            <section id="plomeria" class="service-info">
+                <h2>Plomería</h2>
+                <p>Detección y reparación de fugas, cambio de tuberías.</p>
+                <div class="two-images">
+                    <img src="./images/plumbing/plumbing1.jpg" alt="Reparación de tubería">
+                    <img src="./images/plumbing/plumbing2.jpg" alt="Plomero trabajando">
+                </div>
+            </section>
+
+            <!-- JARDINERÍA -->
+            <section id="jardineria" class="service-info">
+                <h2>Jardinería</h2>
+                <p>Mantenimiento de áreas verdes, poda, riego.</p>
+                <div class="two-images">
+                    <img src="./images/gardening/gardening1.jpg" alt="Jardín cuidado">
+                    <img src="./images/gardening/gardening2.jpg" alt="Poda de árboles">
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <a class="whatsapp-button" href="https://wa.me/522281725259" target="_blank">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M20.52 3.48A11.9 11.9 0 0012 0C5.373 0 .013 5.36 0 12c0 2.116.56 4.18 1.62 6.03L0 24l6.23-1.6A11.9 11.9 0 0012 24c6.627 0 12-5.373 12-12 0-3.18-1.24-6.18-3.48-8.52zM12 21.5c-1.73 0-3.42-.45-4.9-1.3l-.35-.2-3.7.95.98-3.62-.22-.36A9.45 9.45 0 012.5 12c0-5.25 4.25-9.5 9.5-9.5S21.5 6.75 21.5 12 17.25 21.5 12 21.5zM16.7 15.1c-.4-.2-2.3-1.1-2.6-1.2-.3-.1-.5-.2-.7.2s-.8 1.2-1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.5-.55-2.8-1.7-1-.9-1.6-2-1.8-2.4-.1-.3 0-.5.2-.7.2-.2.4-.6.6-.9.2-.3.2-.5 0-.8-.2-.3-.7-1.7-.97-2.33-.25-.6-.5-.53-.7-.53-.2 0-.5 0-.78 0-.27 0-.7.1-1.07.5-.37.4-1.4 1.36-1.4 3.3 0 1.93 1.43 3.8 1.63 4.08.2.27 2.83 4.3 6.86 5.98 4.03 1.68 4.03 1.18 4.76 1.1.73-.06 2.37-.97 2.7-1.91.33-.95.33-1.77.23-1.92-.1-.15-.36-.24-.76-.44z" />
+        </svg>
+    </a>
+
+    <footer>
+        <div class="logo">MIME</div>
+        <p>Tel: <a href="tel:+522281725259" style="color:#fff;text-decoration:underline;">228 172 5259</a> ·
+            Email: <a href="mailto:mimequeretaro@outlook.com"
+                style="color:#fff;text-decoration:underline;">mimequeretaro@outlook.com</a> ·
+            Querétaro, Qro.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.service-btn');
+            const sections = document.querySelectorAll('.service-info');
+
+            const defaultSec = document.getElementById('industrial');
+            const defaultBtn = document.querySelector('[data-target="industrial"]');
+            if (defaultSec) defaultSec.classList.add('active');
+            if (defaultBtn) defaultBtn.classList.add('active');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const target = this.dataset.target;
+                    sections.forEach(s => s.classList.remove('active'));
+                    buttons.forEach(b => b.classList.remove('active'));
+                    const sec = document.getElementById(target);
+                    if (sec) sec.classList.add('active');
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
